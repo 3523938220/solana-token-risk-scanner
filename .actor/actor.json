@@ -16,7 +16,7 @@
   "input": "./.actor/input_schema.json",
   "isDeprecated": false,
   "name": "solana-token-risk-scanner",
-  "output": {
+  "output": { "actorOutputSchemaVersion": 1,
     "properties": {
       "datasetItems": {
         "template": "{{links.apiDefaultDatasetUrl}}/items",
