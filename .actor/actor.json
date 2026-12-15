@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "buildTag": "latest",
+  "categories": [
+    "CRYPTO",
+    "DATA_EXTRACTION",
+    "DEVELOPER_TOOLS"
+  ],
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 256,
+    "timeoutSecs": 300
+  },
+  "description": "Scan trending or brand-new Solana DEX pools and get an explainable 0-100 score, LOW/MEDIUM/HIGH/EXTREME risk grade, and rug/dump/thin-liquidity alerts for every pool. Powered by GeckoTerminal (CoinGecko onchain) public data. One dataset item per pool — schedule it or call it via API for watchlists, Telegram/Discord alerts, and trading research pipelines. Not financial advice.",
+  "dockerfile": "./Dockerfile",
+  "input": "./.actor/input_schema.json",
+  "isDeprecated": false,
+  "name": "solana-token-risk-scanner",
+  "output": {
+    "properties": {
+      "datasetItems": {
+        "template": "{{links.apiDefaultDatasetUrl}}/items",
+        "title": "Dataset items",
+        "type": "string"
+      },
+      "summary": {
+        "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT",
+        "title": "Run summary",
+        "type": "string"
+      }
+    }
+  },
+  "readme": "./README.md",
+  "storages": {
+    "dataset": "./.actor/dataset_schema.json"
+  },
+  "title": "Solana Token Risk Scanner — DEX Pool Scores & Rug Alerts",
+  "version": "0.1"
+}
