@@ -1,7 +1,7 @@
 {
   "properties": {
     "coingeckoApiKey": {
-      "default": "",
+       
       "description": "Optional free CoinGecko Demo key, used only for the SOL/BTC market-context call to raise its rate limit. The pool scan itself is keyless. The key is never logged.",
       "editor": "textfield",
       "isSecret": true,
@@ -105,7 +105,7 @@
       "type": "array"
     },
     "searchQuery": {
-      "default": "",
+       
       "description": "Only return pools whose name/symbol or pool address contains this text (case-insensitive), e.g. BONK.",
       "editor": "textfield",
       "prefill": "",
