@@ -1,0 +1,88 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "display": {
+        "component": "table",
+        "properties": {
+          "alertCodes": {
+            "format": "array",
+            "label": "Alerts"
+          },
+          "dex": {
+            "format": "text",
+            "label": "DEX"
+          },
+          "geckoterminalUrl": {
+            "format": "link",
+            "label": "GeckoTerminal"
+          },
+          "liquidityUsd": {
+            "format": "number",
+            "label": "Liquidity (USD)"
+          },
+          "poolName": {
+            "format": "text",
+            "label": "Pool"
+          },
+          "priceChangeH1Pct": {
+            "format": "number",
+            "label": "1h %"
+          },
+          "priceChangeH24Pct": {
+            "format": "number",
+            "label": "24h %"
+          },
+          "priceUsd": {
+            "format": "number",
+            "label": "Price (USD)"
+          },
+          "rank": {
+            "format": "number",
+            "label": "#"
+          },
+          "risk": {
+            "format": "text",
+            "label": "Risk"
+          },
+          "score": {
+            "format": "number",
+            "label": "Score"
+          },
+          "symbol": {
+            "format": "text",
+            "label": "Symbol"
+          },
+          "verdict": {
+            "format": "text",
+            "label": "Verdict"
+          },
+          "volumeH24Usd": {
+            "format": "number",
+            "label": "Volume 24h (USD)"
+          }
+        }
+      },
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "rank",
+          "symbol",
+          "poolName",
+          "dex",
+          "priceUsd",
+          "priceChangeH1Pct",
+          "priceChangeH24Pct",
+          "volumeH24Usd",
+          "liquidityUsd",
+          "score",
+          "risk",
+          "verdict",
+          "alertCodes",
+          "geckoterminalUrl"
+        ]
+      }
+    }
+  }
+}

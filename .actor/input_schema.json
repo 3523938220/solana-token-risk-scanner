@@ -1,0 +1,138 @@
+{
+  "properties": {
+    "coingeckoApiKey": {
+      "default": "",
+      "description": "Optional free CoinGecko Demo key, used only for the SOL/BTC market-context call to raise its rate limit. The pool scan itself is keyless. The key is never logged.",
+      "editor": "textfield",
+      "isSecret": true,
+      "title": "CoinGecko Demo API key (optional)",
+      "type": "string"
+    },
+    "demoMode": {
+      "default": false,
+      "description": "Return clearly-labelled simulated pools instead of live data. For testing your pipeline without touching the public API. Never use for trading decisions.",
+      "editor": "checkbox",
+      "prefill": false,
+      "title": "Demo mode (simulated data)",
+      "type": "boolean"
+    },
+    "includeMarketContext": {
+      "default": true,
+      "description": "Add SOL and BTC price / 24h change / market cap to the OUTPUT summary record.",
+      "editor": "checkbox",
+      "prefill": true,
+      "title": "Include SOL/BTC market context",
+      "type": "boolean"
+    },
+    "maxResults": {
+      "default": 20,
+      "description": "Maximum pools to return (1-100). Each returned pool is one dataset item / one pay-per-result unit. Larger values take longer due to public-API rate limits.",
+      "editor": "number",
+      "maximum": 100,
+      "minimum": 1,
+      "prefill": 20,
+      "title": "Max results",
+      "type": "integer"
+    },
+    "minLiquidityUsd": {
+      "default": 0,
+      "description": "Only return pools whose reserve/liquidity is at least this many USD. E.g. 150000 hides thin-liquidity pools.",
+      "editor": "number",
+      "minimum": 0,
+      "prefill": 0,
+      "title": "Minimum liquidity (USD)",
+      "type": "number"
+    },
+    "minScore": {
+      "default": 0,
+      "description": "Only return pools scoring at least this. 0 = return everything scanned.",
+      "editor": "number",
+      "maximum": 100,
+      "minimum": 0,
+      "prefill": 0,
+      "title": "Minimum score (0-100)",
+      "type": "number"
+    },
+    "network": {
+      "default": "solana",
+      "description": "Blockchain network to scan. Solana is the primary, best-tested network; others use the same GeckoTerminal endpoints.",
+      "editor": "select",
+      "enum": [
+        "solana",
+        "eth",
+        "base",
+        "bsc",
+        "arbitrum",
+        "polygon_pos"
+      ],
+      "enumTitles": [
+        "Solana",
+        "Ethereum",
+        "Base",
+        "BNB Chain",
+        "Arbitrum",
+        "Polygon"
+      ],
+      "prefill": "solana",
+      "title": "Network",
+      "type": "string"
+    },
+    "riskLevels": {
+      "default": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "EXTREME"
+      ],
+      "description": "Keep only pools graded with these risk levels. Leave all selected for a full scan; select HIGH+EXTREME for a danger-only alert feed.",
+      "editor": "select",
+      "items": {
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "EXTREME"
+        ],
+        "type": "string"
+      },
+      "prefill": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "EXTREME"
+      ],
+      "title": "Risk levels to include",
+      "type": "array"
+    },
+    "searchQuery": {
+      "default": "",
+      "description": "Only return pools whose name/symbol or pool address contains this text (case-insensitive), e.g. BONK.",
+      "editor": "textfield",
+      "prefill": "",
+      "title": "Search filter (optional)",
+      "type": "string"
+    },
+    "source": {
+      "default": "trending_pools",
+      "description": "trending_pools = pools trending now; new_pools = brand-new launches (highest rug-risk window); pools = top pools by volume.",
+      "editor": "select",
+      "enum": [
+        "trending_pools",
+        "new_pools",
+        "pools"
+      ],
+      "enumTitles": [
+        "Trending pools",
+        "New pools (new launches)",
+        "Top pools"
+      ],
+      "prefill": "trending_pools",
+      "title": "Pool source",
+      "type": "string"
+    }
+  },
+  "required": [],
+  "schemaVersion": 1,
+  "title": "Solana Token Risk Scanner input",
+  "type": "object"
+}
